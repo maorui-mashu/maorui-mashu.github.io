@@ -8,14 +8,19 @@
   <style>
     /* 强制显示正文，去掉依赖JS的隐藏动画 */
     .section { opacity: 1 !important; transform: none !important; visibility: visible !important; }
+  body.theme-luka .section { scroll-margin-top: 80px; }
+    .monogram { display:block; margin:auto; width:clamp(110px, calc(200px - var(--sidebar-squeeze, 0px) * .5), 160px); border-radius:50%; box-shadow:0 0 0 5px var(--luka-surface), 0 10px 30px var(--luka-card-shadow); }
+    body.theme-luka .social-icons a svg { width:20px; height:20px; }
+    .side-nav a:focus-visible, .social-icons a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+    @media(max-width:768px) { .monogram { width:112px; } }
   </style>
 </head>
-<body class="theme-luka">
+<body class="theme-luka" id="home">
   <nav class="top-nav">
     <div class="nav-container">
-      <div class="nav-left"><a href=" ">Home</a ></div>
+      <div class="nav-left"><a href="#home">Home</a></div>
       <div class="nav-right">
-        <a class="nav-link" href="#">CV</a >
+        <a class="nav-link" href="mailto:10262140466@stu.ecnu.edu.cn?subject=CV%20request">Request CV</a>
       </div>
     </div>
   </nav>
@@ -23,25 +28,33 @@
   <div class="wrapper">
     <header class="sidebar">
       <div class="profile-card">
-        <a class="image avatar">
-          < img src="assets/img/avatar.svg" alt="Profile avatar" width="200" height="200">
-        </a >
+        <div class="image avatar">
+          <svg class="monogram" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="100" fill="#f4e9db"/>
+            <g transform="rotate(-34 100 100)" fill="none" stroke="#bd7452">
+              <ellipse cx="100" cy="100" rx="94" ry="46" opacity=".55"/>
+              <ellipse cx="100" cy="100" rx="94" ry="55" opacity=".32"/>
+              <circle cx="194" cy="100" r="4" fill="#bd7452"/>
+            </g>
+            <text x="100" y="122" text-anchor="middle" font-family="Georgia,serif" font-size="68" fill="#653b2b">QY</text>
+          </svg>
+        </div>
         <h1 class="site-name">Qianxi Yang</h1>
-        <p class="site-name-cn">杨千禧</p >
+        <p class="site-name-cn" lang="zh-CN">杨千禧</p>
         <p class="site-tagline">
-          <span>Mathematics & Applied Mathematics</span>
+          <span>Mathematics &amp; Applied Mathematics</span>
           <span>East China Normal University</span>
-        </p >
+        </p>
         <div class="social-icons">
-          <a href="mailto:10262140466@stu.ecnu.edu.cn" title="Email"><i class="fa-solid fa-envelope"></i></a >
-          <a href="mailto:625750274@qq.com" title="QQ Email"><i class="fa-solid fa-envelope-open-text"></i></a >
-          <a href="https://github.com/maorui-mashu" title="GitHub"><i class="fa-brands fa-github"></i></a >
+          <a href="mailto:10262140466@stu.ecnu.edu.cn" title="Email" aria-label="Email"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
+          <a href="mailto:625750274@qq.com" title="QQ Email" aria-label="QQ Email"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v6a3 3 0 0 0 6-2 10 10 0 1 0-5 8.66"/></svg></a>
+          <a href="https://github.com/maorui-mashu" title="GitHub" aria-label="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M12 1C5.93 1 1 5.93 1 12c0 4.86 3.15 8.98 7.52 10.44.55.1.75-.24.75-.53v-2.05c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.6 10.6 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.61 1.51.23 2.63.12 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.01.75 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg></a>
         </div>
       </div>
       <nav class="side-nav">
-        <a href="#about">About</a >
-        <a href="#education">Education</a >
-        <a href="#projects">Projects</a >
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
       </nav>
     </header>
 
@@ -49,23 +62,23 @@
       <div class="section" id="about">
         <h2 class="section-title">About Me</h2>
         <div class="section-body">
-          <p>Hello! I am <strong>Qianxi Yang</strong>, an undergraduate in Mathematics and Applied Mathematics at East China Normal University, currently focused on language understanding for UAVs.</p >
-          <p>My work explores how natural-language instructions can be parsed, grounded, and mapped into executable drone behaviors — bridging linguistic representation and control-level task execution. The mathematics background helps here: formal semantics, logic, and probabilistic modeling give me tools to reason about ambiguity and grounding, while hands-on UAV work keeps the ideas tied to real hardware constraints.</p >
-          <p>I am interested in instruction parsing, task planning, and language-conditioned control for aerial robots, and in building systems where a spoken or written command reliably becomes a safe, sensible flight action.</p >
+          <p>Hello! I am <strong>Qianxi Yang</strong>, an undergraduate in Mathematics and Applied Mathematics at East China Normal University, currently focused on language understanding for UAVs.</p>
+          <p>My work explores how natural-language instructions can be parsed, grounded, and mapped into executable drone behaviors — bridging linguistic representation and control-level task execution. The mathematics background helps here: formal semantics, logic, and probabilistic modeling give me tools to reason about ambiguity and grounding, while hands-on UAV work keeps the ideas tied to real hardware constraints.</p>
+          <p>I am interested in instruction parsing, task planning, and language-conditioned control for aerial robots, and in building systems where a spoken or written command reliably becomes a safe, sensible flight action.</p>
         </div>
       </div>
 
       <div class="section" id="education">
         <h2 class="section-title">Education</h2>
         <div class="section-body">
-          <p><strong>East China Normal University</strong><br>B.S. in Mathematics and Applied Mathematics</p >
+          <p><strong>East China Normal University</strong><br>B.S. in Mathematics and Applied Mathematics</p>
         </div>
       </div>
 
       <div class="section" id="projects">
         <h2 class="section-title">Projects</h2>
         <div class="section-body">
-          <p><strong>Language Understanding for UAVs</strong><br>Turning natural-language instructions into executable drone tasks, combining formal modeling with real flight systems.</p >
+          <p><strong>Language Understanding for UAVs</strong><br>Turning natural-language instructions into executable drone tasks, combining formal modeling with real flight systems.</p>
         </div>
       </div>
     </section>
