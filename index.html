@@ -13,6 +13,40 @@
     body.theme-luka .social-icons a svg { width:20px; height:20px; }
     .side-nav a:focus-visible, .social-icons a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
     @media(max-width:768px) { .monogram { width:112px; } }
+  /* Vivid academic palette and type hierarchy */
+    body.theme-luka {
+      --luka-bg:#f7f9ff; --luka-heading:#10204a; --luka-text:#293954;
+      --luka-secondary:#465572; --luka-accent:#2545e9; --luka-accent-text:#1938cb;
+      --luka-hairline:#d8dff5; --luka-accent-soft:#e5ebff;
+      --luka-font-sans:"Segoe UI",Arial,sans-serif;
+      background:radial-gradient(ellipse at top left,#dce6ff,transparent 48%),#f8faff;
+    }
+    body.theme-luka .top-nav { background:#fff; border-top:4px solid #2545e9; box-sizing:border-box; }
+    body.theme-luka .nav-left a, body.theme-luka .site-name { color:#203ed5; font-weight:800; }
+    body.theme-luka .nav-right .nav-link { background:#2545e9; color:white; font-weight:700; padding:7px 18px; border-radius:22px; }
+    body.theme-luka .nav-right .nav-link:hover { background:#162da6; color:white; }
+    body.theme-luka .site-name { font:800 36px/1.15 var(--luka-font-sans); letter-spacing:-1.3px; }
+    body.theme-luka .site-name-cn { font-weight:600; font-size:16px; }
+    body.theme-luka .social-icons a { color:#2342dd; border-color:currentColor; }
+    body.theme-luka .social-icons a:nth-child(2) { color:#bf371d; }
+    body.theme-luka .social-icons a:nth-child(3) { color:#112148; }
+    body.theme-luka .social-icons a:hover { color:white; }
+    body.theme-luka .side-nav a { font-weight:600; color:#243d88; }
+    #about { --ink:#203ed5; --mark:#385aff; }
+    #education { --ink:#007365; --mark:#02c5a1; }
+    #projects { --ink:#b73516; --mark:#ff602d; }
+    body.theme-luka .section-title {
+      font:800 clamp(26px,3vw,32px)/1.2 var(--luka-font-sans);
+      color:var(--ink); letter-spacing:-.9px; border:0; padding:0;
+      display:flex; align-items:center; gap:13px;
+    }
+    body.theme-luka .section-title::before { content:""; width:7px; height: .95em; background:var(--mark); border-radius:5px; }
+    body.theme-luka .section-body p { font:400 16px/1.75 var(--luka-font-sans); color:#293954; }
+    body.theme-luka .section-body strong { font-weight:700; color:#10204a; }
+    body.theme-luka #about p:first-child { font-size:18px; line-height:1.6; }
+    body.theme-luka #about strong { color:#203ed5; }
+    body.theme-luka #education strong, body.theme-luka #projects strong { font-size:18px; }
+    @media(max-width:760px) { body.theme-luka .site-name { font-size:30px; } }
   </style>
 </head>
 <body class="theme-luka" id="home">
@@ -30,13 +64,13 @@
       <div class="profile-card">
         <div class="image avatar">
           <svg class="monogram" viewBox="0 0 200 200" aria-hidden="true">
-            <circle cx="100" cy="100" r="100" fill="#f4e9db"/>
-            <g transform="rotate(-34 100 100)" fill="none" stroke="#bd7452">
-              <ellipse cx="100" cy="100" rx="94" ry="46" opacity=".55"/>
-              <ellipse cx="100" cy="100" rx="94" ry="55" opacity=".32"/>
-              <circle cx="194" cy="100" r="4" fill="#bd7452"/>
+            <circle cx="100" cy="100" r="100" fill="#2545e9"/>
+            <g transform="rotate(-34 100 100)" fill="none" stroke="#99ecff">
+              <ellipse cx="100" cy="100" rx="94" ry="46" opacity=".95"/>
+              <ellipse cx="100" cy="100" rx="94" ry="55" opacity=".62"/>
+              <circle cx="194" cy="100" r="6" fill="#ffcf38"/>
             </g>
-            <text x="100" y="122" text-anchor="middle" font-family="Georgia,serif" font-size="68" fill="#653b2b">QY</text>
+            <text x="100" y="122" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="68" fill="#ffffff">QY</text>
           </svg>
         </div>
         <h1 class="site-name">Qianxi Yang</h1>
